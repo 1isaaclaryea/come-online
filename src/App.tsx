@@ -8,6 +8,9 @@ import { ContactPage } from './components/ContactPage';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { Toaster } from './components/ui/sonner';
 import { HelmetProvider } from 'react-helmet-async';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BlogIndex } from './components/Blog/BlogIndex';
+import { PostPage } from './components/Blog/PostPage';
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState('home');
@@ -44,53 +47,32 @@ export default function App() {
     return () => URL.revokeObjectURL(url);
   }, []);
 
-  // Load page from URL hash on mount
-  useEffect(() => {
-    const hash = window.location.hash.slice(1);
-    if (hash && ['home', 'about', 'services', 'contact'].includes(hash)) {
-      setCurrentPage(hash);
-    }
-  }, []);
-
-  // Update URL hash when page changes
-  useEffect(() => {
-    window.location.hash = currentPage;
-  }, [currentPage]);
-
   const handleNavigate = (page: string) => {
     setCurrentPage(page);
   };
 
-  const renderPage = () => {
-    switch (currentPage) {
-      case 'home':
-        return <HomePage onNavigate={handleNavigate} />;
-      case 'about':
-        return <AboutPage />;
-      case 'services':
-        return <ServicesPage onNavigate={handleNavigate} />;
-      case 'contact':
-        return <ContactPage />;
-      default:
-        return <HomePage onNavigate={handleNavigate} />;
-    }
-  };
-
   return (
     <HelmetProvider>
-      <div className="min-h-screen bg-white">
-        <Navigation currentPage={currentPage} onNavigate={handleNavigate} />
-        
-        <main className="relative">
-          {renderPage()}
-        </main>
-
-        <Footer onNavigate={handleNavigate} />
-        
-        <FloatingWhatsApp />
-        
-        <Toaster position="top-right" richColors />
-      </div>
+      <Router>
+        <div className="min-h-screen bg-white">
+          <Navigation currentPage={currentPage} onNavigate={handleNavigate} />
+          
+          <Routes>
+            <Route path="/" element={<HomePage onNavigate={handleNavigate} />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/services" element={<ServicesPage onNavigate={handleNavigate} />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/blog" element={<BlogIndex />} />
+            <Route path="/blog/:slug" element={<PostPage />} />
+          </Routes>
+          
+          <Footer onNavigate={handleNavigate} />
+          
+          <FloatingWhatsApp />
+          
+          <Toaster position="top-right" richColors />
+        </div>
+      </Router>
     </HelmetProvider>
   );
 }

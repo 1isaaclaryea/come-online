@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
 import {
   Zap,
@@ -24,6 +24,7 @@ import Autoplay from "embla-carousel-autoplay";
 import heroBackground1 from "figma:asset/232b71964f48f9838fbb5d1245136439d9c049d0.png";
 import heroBackground2 from "figma:asset/8a638f9016ac95cbcc5285bae69c44e9497b075a.png";
 import { Helmet } from 'react-helmet-async';
+import { BlogSection } from './SEO/BlogSection';
 
 interface HomePageProps {
   onNavigate: (page: string) => void;
@@ -577,6 +578,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </div>
         </div>
       </section>
+
+      {/* Blog Section */}
+      <BlogSection />
 
       {/* CTA Section */}
       <section className="py-20 bg-gradient-to-br from-[#0f172a] via-[#dc2626]/80 to-[#ea580c] text-white relative overflow-hidden">
