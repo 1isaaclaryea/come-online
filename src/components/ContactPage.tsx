@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "motion/react";
 import {
   MapPin,
@@ -14,6 +14,7 @@ import { Textarea } from "./ui/textarea";
 import { toast } from "sonner@2.0.3";
 import emailjs from "@emailjs/browser";
 import { Helmet } from 'react-helmet-async';
+import { useLocation } from "react-router-dom";
 
 export function ContactPage() {
   const [formData, setFormData] = useState({
@@ -24,6 +25,16 @@ export function ContactPage() {
     message: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.hash) {
+      const target = document.querySelector(location.hash);
+      if (target instanceof HTMLElement) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  }, [location]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -104,7 +115,6 @@ export function ContactPage() {
       title: "Email Us",
       details: [
         "comeonlinegh@gmail.com",
-        "support@comeonline.com",
       ],
       link: "mailto:comeonlinegh@gmail.com",
       color: "from-violet-500 via-purple-500 to-indigo-500",

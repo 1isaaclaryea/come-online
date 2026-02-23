@@ -3,17 +3,13 @@ import { Menu, X } from 'lucide-react';
 import { Button } from './ui/button';
 import { motion, AnimatePresence } from 'motion/react';
 import { LogoIcon } from './LogoIcon';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 
-interface NavigationProps {
-  currentPage: string;
-  onNavigate: (page: string) => void;
-}
-
-export function Navigation({ currentPage, onNavigate }: NavigationProps) {
+export function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -24,20 +20,23 @@ export function Navigation({ currentPage, onNavigate }: NavigationProps) {
   }, []);
 
   const navLinks = [
-    { name: 'Home', path: 'home' },
-    { name: 'About', path: 'about' },
-    { name: 'Services', path: 'services' },
-    { name: 'Contact', path: 'contact' },
+    { name: 'Home', path: '/' },
+    { name: 'About', path: '/about' },
+    { name: 'Services', path: '/services' },
+    { name: 'Contact', path: '/contact' },
   ];
 
-  const handleLocalNavigate = (page: string) => {
-    if (page === 'home') {
-      navigate('/#home');
-    } else {
-      navigate(`/${page}`);
-    }
+  const handleLocalNavigate = (path: string) => {
+    navigate(path);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    onNavigate(page);
+    setIsMobileMenuOpen(false);
+  };
+
+  const isActive = (path: string) => {
+    if (path === '/') {
+      return location.pathname === '/';
+    }
+    return location.pathname.startsWith(path);
   };
 
   return (
@@ -56,7 +55,7 @@ export function Navigation({ currentPage, onNavigate }: NavigationProps) {
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
             <button
-              onClick={() => handleLocalNavigate('home')}
+              onClick={() => handleLocalNavigate('/')}
               className="flex items-center gap-3 group cursor-pointer"
             >
               <div className="bg-gradient-to-br from-[#dc2626] via-[#ea580c] to-[#f97316] p-2.5 rounded-xl group-hover:scale-110 transition-transform duration-300 shadow-lg">
@@ -79,13 +78,13 @@ export function Navigation({ currentPage, onNavigate }: NavigationProps) {
                   key={link.path}
                   onClick={() => handleLocalNavigate(link.path)}
                   className={`relative px-3 py-2 transition-colors duration-300 ${
-                    currentPage === link.path
+                    isActive(link.path)
                       ? 'text-[#dc2626]'
                       : 'text-[#0f172a] hover:text-[#dc2626]'
                   }`}
                 >
                   {link.name}
-                  {currentPage === link.path && (
+                  {isActive(link.path) && (
                     <motion.div
                       layoutId="activeTab"
                       className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-[#dc2626] to-[#f97316]"
@@ -95,7 +94,7 @@ export function Navigation({ currentPage, onNavigate }: NavigationProps) {
                 </button>
               ))}
               <Button
-                onClick={() => handleLocalNavigate('contact')}
+                onClick={() => handleLocalNavigate('/contact')}
                 className="bg-gradient-to-r from-[#dc2626] to-[#f97316] hover:from-[#b91c1c] hover:to-[#ea580c] text-white shadow-lg"
               >
                 Get Quote
@@ -129,7 +128,7 @@ export function Navigation({ currentPage, onNavigate }: NavigationProps) {
                   key={link.path}
                   onClick={() => handleLocalNavigate(link.path)}
                   className={`text-left px-4 py-3 rounded-lg transition-all duration-300 ${
-                    currentPage === link.path
+                    isActive(link.path)
                       ? 'bg-gradient-to-r from-[#dc2626] to-[#f97316] text-white'
                       : 'text-[#0f172a] hover:bg-gray-100'
                   }`}
@@ -138,7 +137,7 @@ export function Navigation({ currentPage, onNavigate }: NavigationProps) {
                 </button>
               ))}
               <Button
-                onClick={() => handleLocalNavigate('contact')}
+                onClick={() => handleLocalNavigate('/contact')}
                 className="bg-gradient-to-r from-[#dc2626] to-[#f97316] hover:from-[#b91c1c] hover:to-[#ea580c] text-white shadow-lg mt-4"
               >
                 Get Quote

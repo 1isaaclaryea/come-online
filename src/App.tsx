@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import { Navigation } from './components/Navigation';
 import { Footer } from './components/Footer';
 import { HomePage } from './components/HomePage';
@@ -13,8 +13,6 @@ import { BlogIndex } from './components/Blog/BlogIndex';
 import { PostPage } from './components/Blog/PostPage';
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState('home');
-
   // Set favicon
   useEffect(() => {
     // Create SVG favicon with the logo
@@ -47,26 +45,22 @@ export default function App() {
     return () => URL.revokeObjectURL(url);
   }, []);
 
-  const handleNavigate = (page: string) => {
-    setCurrentPage(page);
-  };
-
   return (
     <HelmetProvider>
       <Router>
         <div className="min-h-screen bg-white">
-          <Navigation currentPage={currentPage} onNavigate={handleNavigate} />
+          <Navigation />
           
           <Routes>
-            <Route path="/" element={<HomePage onNavigate={handleNavigate} />} />
+            <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />
-            <Route path="/services" element={<ServicesPage onNavigate={handleNavigate} />} />
+            <Route path="/services" element={<ServicesPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/blog" element={<BlogIndex />} />
             <Route path="/blog/:slug" element={<PostPage />} />
           </Routes>
           
-          <Footer onNavigate={handleNavigate} />
+          <Footer />
           
           <FloatingWhatsApp />
           

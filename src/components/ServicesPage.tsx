@@ -6,14 +6,12 @@ import { Button } from './ui/button';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import domesticWiringImage from 'figma:asset/825e623baa0377e1ce51c8dc572fbb384e4565e1.png';
 import industrialWiringImage from 'figma:asset/0ee121b463cfa025d8c2c1c1950cf5fbfc164592.png';
+import { useNavigate } from 'react-router-dom';
 
-interface ServicesPageProps {
-  onNavigate: (page: string) => void;
-}
-
-export function ServicesPage({ onNavigate }: ServicesPageProps) {
+export function ServicesPage() {
   const mainServices = [
     {
+      slug: 'domestic',
       icon: Home,
       title: 'Domestic Wiring',
       description: 'Complete electrical wiring solutions for homes, ensuring safety and comfort.',
@@ -29,6 +27,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
       color: 'from-sky-500 via-cyan-500 to-blue-600',
     },
     {
+      slug: 'commercial',
       icon: Building2,
       title: 'Commercial Wiring',
       description: 'Professional wiring services for offices, retail spaces, and commercial properties.',
@@ -44,6 +43,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
       color: 'from-violet-500 via-purple-500 to-indigo-600',
     },
     {
+      slug: 'industrial',
       icon: Factory,
       title: 'Industrial Wiring',
       description: 'Heavy-duty electrical wiring systems for industrial and manufacturing facilities.',
@@ -60,9 +60,11 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
     },
   ];
 
+  const navigate = useNavigate();
+
   const handleNavigate = (page: string) => {
-    onNavigate(page);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    navigate(`/${page}`);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
@@ -97,6 +99,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
           <div className="space-y-20">
             {mainServices.map((service, index) => (
               <motion.div
+                id={service.slug}
                 key={service.title}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -135,14 +138,6 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                       </div>
                     ))}
                   </div>
-
-                  <Button
-                    onClick={() => handleNavigate('contact')}
-                    className="bg-gradient-to-r from-[#0066cc] to-[#3b82f6] hover:from-[#0052a3] hover:to-[#2563eb] text-white shadow-lg"
-                  >
-                    Get a Quote
-                    <ArrowRight className="ml-2 w-4 h-4" />
-                  </Button>
                 </div>
               </motion.div>
             ))}
@@ -238,6 +233,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
               <Button
                 variant="outline"
                 className="border-2 border-[#0066cc] text-[#0066cc] hover:bg-[#0066cc] hover:text-white px-8 py-6 text-lg"
+               onClick={() => window.location.href = 'tel:0240159563'}
               >
                 Call: 0240159563
               </Button>

@@ -2,11 +2,7 @@ import { Mail, Phone, MapPin, Facebook, Twitter, Instagram, Linkedin } from 'luc
 import { LogoIcon } from './LogoIcon';
 import { useNavigate } from 'react-router-dom';
 
-interface FooterProps {
-  onNavigate: (page: string) => void;
-}
-
-export function Footer({ onNavigate }: FooterProps) {
+export function Footer() {
   const navigate = useNavigate();
   const currentYear = new Date().getFullYear();
 
@@ -14,7 +10,6 @@ export function Footer({ onNavigate }: FooterProps) {
   const handleLocalNavigate = (page: string) => {
     navigate(`/${page}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    onNavigate(page);
   };
 
   const footerLinks = [

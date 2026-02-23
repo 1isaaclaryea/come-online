@@ -25,12 +25,13 @@ import heroBackground1 from "figma:asset/232b71964f48f9838fbb5d1245136439d9c049d
 import heroBackground2 from "figma:asset/8a638f9016ac95cbcc5285bae69c44e9497b075a.png";
 import { Helmet } from 'react-helmet-async';
 import { BlogSection } from './SEO/BlogSection';
+import { useNavigate } from "react-router-dom";
 
-interface HomePageProps {
-  onNavigate: (page: string) => void;
+interface NavigateOptions {
+  section?: string;
 }
 
-export function HomePage({ onNavigate }: HomePageProps) {
+export function HomePage() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const backgroundImages = [heroBackground1, heroBackground2];
 
@@ -46,13 +47,22 @@ export function HomePage({ onNavigate }: HomePageProps) {
     return () => clearInterval(interval);
   }, [backgroundImages.length]);
 
-  const handleNavigate = (page: string) => {
-    onNavigate(page);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  const navigate = useNavigate();
+
+  const handleNavigate = (page: string, options?: NavigateOptions) => {
+    const hash = options?.section ? `#${options.section}` : "";
+    navigate(`/${page}${hash}`);
+
+    if (!options?.section) {
+      setTimeout(() => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }, 0);
+    }
   };
 
   const services = [
     {
+      slug: "domestic",
       icon: Zap,
       title: "Domestic Wiring",
       description:
@@ -60,6 +70,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       color: "from-sky-500 to-cyan-500",
     },
     {
+      slug: "commercial",
       icon: Shield,
       title: "Commercial Wiring",
       description:
@@ -67,6 +78,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       color: "from-orange-500 to-amber-500",
     },
     {
+      slug: "industrial",
       icon: Award,
       title: "Industrial Wiring",
       description:
@@ -74,6 +86,24 @@ export function HomePage({ onNavigate }: HomePageProps) {
       color: "from-purple-500 to-indigo-500",
     },
   ];
+
+  const handleServiceNavigate = (slug: string) => {
+    handleNavigate("services", { section: slug });
+  };
+
+  const handleQuoteNavigate = () => {
+    handleNavigate("contact", { section: "quote-form" });
+  };
+
+  const handleCardKeyDown = (
+    event: React.KeyboardEvent<HTMLDivElement>,
+    slug: string,
+  ) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      handleServiceNavigate(slug);
+    }
+  };
 
   const values = [
     {
@@ -182,7 +212,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button
-                  onClick={() => handleNavigate("contact")}
+                  onClick={handleQuoteNavigate}
                   className="bg-gradient-to-r from-[#f97316] to-[#fbbf24] hover:from-[#ea580c] hover:to-[#f59e0b] text-white px-8 py-6 text-lg shadow-2xl hover:shadow-[#f97316]/50 transition-all duration-300"
                 >
                   Get Free Quote
@@ -265,7 +295,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="group relative overflow-hidden rounded-2xl p-6 bg-white/40 backdrop-blur-lg border border-gray-200/50 hover:shadow-2xl hover:scale-105 transition-all duration-300 w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]"
+                className="group relative overflow-hidden rounded-2xl p-6 bg-white/40 backdrop-blur-lg border border-gray-200/50 hover:shadow-2xl hover:scale-105 transition-all duration-300 w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#dc2626]/60"
+                role="button"
+                tabIndex={0}
+                onClick={() => handleServiceNavigate(service.slug)}
+                onKeyDown={(event) => handleCardKeyDown(event, service.slug)}
               >
                 <div
                   className={`absolute inset-0 bg-gradient-to-br ${service.color} opacity-0 group-hover:opacity-10 transition-opacity duration-300`}
@@ -284,13 +318,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   {service.description}
                 </p>
 
-                <button
-                  onClick={() => handleNavigate("services")}
-                  className="bg-gradient-to-r from-[#dc2626] to-[#f97316] bg-clip-text text-transparent group-hover:gap-2 flex items-center gap-1 transition-all text-sm"
+                <Button
+                  variant="link"
+                  onClick={() => handleServiceNavigate(service.slug)}
+                  className="group-hover:gap-2 flex items-center gap-1 transition-all text-sm p-0 h-auto"
                 >
                   Learn More
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </button>
+                </Button>
               </motion.div>
             ))}
           </div>
@@ -579,9 +614,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* Blog Section */}
-      <BlogSection />
-
       {/* CTA Section */}
       <section className="py-20 bg-gradient-to-br from-[#0f172a] via-[#dc2626]/80 to-[#ea580c] text-white relative overflow-hidden">
         <div className="absolute inset-0 opacity-10">
@@ -603,7 +635,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button
-                onClick={() => handleNavigate("contact")}
+                onClick={handleQuoteNavigate}
                 className="bg-gradient-to-r from-[#f97316] to-[#fbbf24] hover:from-[#ea580c] hover:to-[#f59e0b] text-white px-8 py-6 text-lg shadow-2xl"
               >
                 Get Free Quote
